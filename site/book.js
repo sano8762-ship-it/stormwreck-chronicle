@@ -2,6 +2,7 @@
 const MARGIN = 26;    // 紙邊和陰影超出頁面的寬度
 const DURATION = 850; // 翻一頁的毫秒數
 const LIFT = 0.3;     // 剛掀起來時的斜度
+const ABOVE = 260;    // 翻起來的紙角可以高出頁面多少
 
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 const polygon = (points, dx, dy) => points.length < 3 ? "polygon(0 0, 0 0, 0 0)" : `polygon(${points.map(([x, y]) => `${(x + dx).toFixed(1)}px ${(y + dy).toFixed(1)}px`).join(", ")})`;
@@ -60,10 +61,13 @@ export function createBook(stage, still) {
     const seen = innerHeight - stage.getBoundingClientRect().top; // 畫面底部在書上的位置
     const middle = seen / 2;
     const box = part("turning");
-    box.style.height = `${Math.min(height, seen + 120) + 2 * MARGIN}px`;
-    const [under, edge, flap, back] = ["fold-shadow", "edge-shadow", "flap", "flap-back"].map(part);
+    box.style.top = `${-ABOVE}px`;
+    shades.style.top = `${ABOVE - MARGIN}px`;
+    box.style.height = `${Math.min(height, seen + 120) + MARGIN + ABOVE}px`;
+    const [shades, under, edge, flap, back] = ["shades", "fold-shadow", "edge-shadow", "flap", "flap-back"].map(part);
     flap.append(back);
-    box.append(under, edge, flap);
+    shades.append(under, edge);
+    box.append(shades, flap);
     stage.append(box);
     lifted.classList.add("lifted");
 
@@ -72,10 +76,10 @@ export function createBook(stage, still) {
     const draw = t => {
       const fold = foldAt(t, width, middle, seen / 2 + MARGIN);
       const strength = Math.min(1, t * 6, (1 - t) * 6);
-      const place = (node, [px, py], angle) => { node.style.transform = `translate(${(px + MARGIN).toFixed(1)}px, ${(py + MARGIN).toFixed(1)}px) rotate(${angle.toFixed(4)}rad)`; };
+      const place = (node, [px, py], angle, down = MARGIN) => { node.style.transform = `translate(${(px + MARGIN).toFixed(1)}px, ${(py + down).toFixed(1)}px) rotate(${angle.toFixed(4)}rad)`; };
       lifted.style.clipPath = polygon(fold.left(whole), 0, -shift);
-      flap.style.clipPath = polygon(fold.right(sheet).map(fold.mirror), MARGIN, MARGIN);
-      place(back, [fold.x, middle], fold.angle);
+      flap.style.clipPath = polygon(fold.right(sheet).map(fold.mirror), MARGIN, ABOVE);
+      place(back, [fold.x, middle], fold.angle, ABOVE);
       place(under, [fold.x, middle], fold.angle);
       place(edge, fold.mirror([width, middle]), 2 * fold.angle + Math.PI);
       under.style.opacity = edge.style.opacity = strength;

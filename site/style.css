@@ -116,6 +116,7 @@ h1 { font: clamp(58px, 6.4vw, 84px)/1.14 var(--brush); margin-left: -.05em; }
 /* 翻起來的紙：背面、折線的亮暗、落在兩頁上的影子 */
 .turning { position: absolute; z-index: 4; inset: -26px -26px auto; overflow: hidden; pointer-events: none; }
 .turning i { position: absolute; display: block; }
+.turning .shades { inset: 0; overflow: hidden; }
 .turning .flap { inset: 0; will-change: clip-path; }
 .flap-back { left: -1800px; top: -2400px; width: 1800px; height: 4800px; transform-origin: 1800px 2400px; background: linear-gradient(270deg, #4a2c1299 0, #fff3d2a6 16px, #fff3d200 60px, #6b451f1f 170px, #6b451f59 620px), url(images/paper.webp) 0 0 / 400px; }
 .fold-shadow, .edge-shadow { left: 0; top: -2400px; height: 4800px; transform-origin: 0 2400px; }
