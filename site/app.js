@@ -149,8 +149,8 @@ function drawBlock(block, seen, first) {
   if (block.type === "quote") return el("blockquote", { text: block.text });
   if (block.type === "image") {
     return el("figure", { class: "plate" },
-      el("button", { type: "button", "aria-label": `放大插圖：${block.caption}`, onclick: () => zoom(block.src, block.caption, block.caption) },
-        el("img", { src: block.src, alt: block.caption, loading: "lazy", decoding: "async" })),
+      el("button", { type: "button", "aria-label": `放大插圖：${block.caption}`, onclick: () => zoom(block.src, block.alt || block.caption, block.caption) },
+        el("img", { src: block.src, alt: block.alt || block.caption, loading: "lazy", decoding: "async" })),
       el("figcaption", { text: block.caption }));
   }
   return el("p", {}, ...(seen instanceof Set ? withNames(block.text, seen, first) : [block.text]));
@@ -162,13 +162,24 @@ function drawSketch([name, caption] = []) {
 }
 
 // 每一章是一頁。
-function drawStory(sessions, { sketches = {}, plates = {} }) {
+function drawStory(sessions, { frontispiece, sketches = {}, plates = {} }) {
   const chapters = sessions.flatMap(session => session.chapters);
+  // 翻開封面後的扉頁，只有一張圖，不算頁碼。
+  if (frontispiece) {
+    const [src, caption, alt] = frontispiece;
+    const page = el("section", { class: "page sheet paper frontispiece", id: "leaf", "aria-label": "扉頁" }, drawBlock({ type: "image", src, caption, alt }));
+    page.hidden = true;
+    $("sealed").before(page);
+    pages.push({ id: "leaf", el: page, title: "扉頁", front: true });
+  }
   const stains = ["ring", "", "blot", ""];
   for (const [i, chapter] of chapters.entries()) {
     const session = sessions.find(one => one.chapters.includes(chapter));
     const seen = new Set();
-    const [src, caption] = plates[chapter.title] || [];
+    const [src, caption, alt] = plates[chapter.title] || [];
+    const prose = chapter.blocks.map((block, k) => drawBlock(block, seen, k === 0));
+    // 有插圖的章，手繪小圖往後放到內文中間，不和插圖擠在一起。
+    prose.splice(src ? Math.max(1, Math.floor(prose.length / 2)) : 0, 0, drawSketch(sketches[chapter.title]));
     const starts = session.chapters[0] === chapter;
     const page = el("section", { class: `page sheet paper ${i % 2 ? "ice" : "fire"}`, id: chapter.id, "aria-labelledby": `${chapter.id}-t` },
       starts
@@ -180,9 +191,8 @@ function drawStory(sessions, { sketches = {}, plates = {} }) {
           el("div", { class: "sigil" }, circle(i, chapter.numeral)),
           el("div", {}, el("p", { text: `第${chapter.numeral}章` }), el("h3", { id: `${chapter.id}-t`, tabindex: "-1", text: chapter.title }))),
         el("div", { class: "prose" },
-          src && drawBlock({ type: "image", src, caption: caption || chapter.title }),
-          drawSketch(sketches[chapter.title]),
-          ...chapter.blocks.map((block, k) => drawBlock(block, seen, k === 0)))),
+          src && drawBlock({ type: "image", src, caption: caption || chapter.title, alt }),
+          ...prose)),
       i === chapters.length - 1 && el("div", { class: "next" }, el("p", { text: `第${numeral(chapters.length + 1)}章還沒寫` }), el("p", { text: "他們還在島上。" })),
       stains[i % 4] && el("img", { class: `stain ${stains[i % 4]}`, src: `images/${stains[i % 4]}.webp`, alt: "", loading: "lazy" }));
     page.hidden = true;
@@ -194,7 +204,7 @@ function drawStory(sessions, { sketches = {}, plates = {} }) {
     el("p", { text: session.name }),
     el("ol", {}, ...session.chapters.map(chapter => el("li", {}, el("a", { href: `#${chapter.id}` }, el("b", { text: chapter.numeral }), el("span", { text: chapter.title }))))),
   ]));
-  $("chapter-select").append(el("option", { value: "", text: "封面" }), ...sessions.map(session => {
+  $("chapter-select").append(el("option", { value: "", text: "封面" }), ...(frontispiece ? [el("option", { value: "leaf", text: "扉頁" })] : []), ...sessions.map(session => {
     const group = el("optgroup", { label: session.name });
     group.append(...session.chapters.map(chapter => el("option", { value: chapter.id, text: `第${chapter.numeral}章　${chapter.title}` })));
     return group;
@@ -217,7 +227,7 @@ const book = createBook($("story"), still);
 let now = -1; // -1 是封面
 
 function addFolios() {
-  pages.forEach((page, i) => {
+  pages.filter(page => !page.front).forEach((page, i) => {
     page.el.querySelector(":scope > .folio")?.remove();
     page.el.append(el("footer", { class: "folio", text: String(i + 1) }));
   });

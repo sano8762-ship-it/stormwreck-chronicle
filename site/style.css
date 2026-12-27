@@ -170,6 +170,10 @@ h1 { font: clamp(58px, 6.4vw, 84px)/1.14 var(--brush); margin-left: -.05em; }
 .plate button::after { right: 5%; rotate: 5deg; }
 .plate img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .plate figcaption { margin-top: 14px; text-align: center; color: var(--ink-dim); }
+.ice .plate button { rotate: .7deg; }
+.plate ~ .sketch { width: min(270px, 42%); }
+.frontispiece .plate { width: min(400px, 88%); margin: auto; }
+.frontispiece .plate img { aspect-ratio: 2 / 3; }
 
 .next { margin-top: 40px; padding-top: 24px; background: var(--stroke) 0 0 / 220px 9px no-repeat; }
 .next p + p { color: var(--ink-dim); }
