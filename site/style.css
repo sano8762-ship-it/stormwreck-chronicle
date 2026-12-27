@@ -149,7 +149,7 @@ h1 { font: clamp(58px, 6.4vw, 84px)/1.14 var(--brush); margin-left: -.05em; }
 .chapter-head h3 { margin-top: 4px; font-size: clamp(29px, 3.6vw, 38px); line-height: 1.3; text-wrap: balance; }
 .prose { display: flow-root; }
 .prose p { font-size: 18.5px; line-height: 2; text-wrap: pretty; }
-.prose p + p { margin-top: 1.1em; }
+.prose p ~ p { margin-top: 1.1em; }
 .page:not(.secret) .prose > p:first-of-type::first-letter { float: left; margin: 4px 14px 0 0; padding: 5px 8px 7px; font-size: 50px; line-height: 1; color: var(--c2); background: var(--tint); border: 1.5px solid var(--c2); box-shadow: inset 0 0 0 3px #efe3c4, inset 0 0 0 4px var(--c2); }
 .prose blockquote { margin: 28px 0; padding: 4px 0; font-size: 21px; line-height: 1.8; color: var(--c2); text-align: center; }
 /* 第一次提到的人名：墨線，按了看資料 */
@@ -171,7 +171,7 @@ h1 { font: clamp(58px, 6.4vw, 84px)/1.14 var(--brush); margin-left: -.05em; }
 .plate img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .plate figcaption { margin-top: 14px; text-align: center; color: var(--ink-dim); }
 .ice .plate button { rotate: .7deg; }
-.plate ~ .sketch { width: min(270px, 42%); }
+.plate ~ .sketch { width: min(270px, 42%); margin-top: 22px; }
 .frontispiece .plate { width: min(400px, 88%); margin: auto; }
 .frontispiece .plate img { aspect-ratio: 2 / 3; }
 
@@ -305,7 +305,10 @@ dialog::backdrop { background: #0a0604cc; }
   .sigil { width: 92px; height: 92px; margin-left: -4px; }
   .chapter-head p { font-size: 18px; }
   .chapter-head h3 { font-size: 27px; }
-  .sketch { float: none; width: min(270px, 88%); margin: 0 auto 18px; }
+  .sketch, .plate ~ .sketch { float: none; width: min(270px, 80%); margin: 0 auto 18px; }
+  .plate ~ .sketch { margin-top: 22px; }
+  .plate button { padding: 8px; }
+  .plate button::before, .plate button::after { width: 64px; height: 20px; top: -9px; }
   .prose p { font-size: 17.5px; line-height: 1.95; }
   .page:not(.secret) .prose > p:first-of-type::first-letter { font-size: 45px; margin: 3px 11px 0 0; }
   .drawer { padding: 0 18px 40px; }
