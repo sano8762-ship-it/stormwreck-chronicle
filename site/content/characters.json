@@ -13,23 +13,30 @@
       "name": "火星",
       "meta": "維恩的魔寵",
       "detail": "暗紅色的渡鴉。維恩借牠的眼睛查看周圍。",
-      "image": "images/sketch/raven.svg",
-      "alt": "火星，暗紅色渡鴉的手繪草圖"
+      "image": "images/mars-card.webp",
+      "full": "images/mars.webp",
+      "alt": "火星，站在書桌上的暗紅色渡鴉，羽毛間透著火光"
     },
     {
       "name": "潘德拉貢",
       "meta": "龍裔／紫龍侍從",
-      "detail": "在神龕得到的祝福，似乎跟其他人不一樣。"
+      "detail": "在神龕得到的祝福，似乎跟其他人不一樣。",
+      "image": "images/pendragon.webp",
+      "alt": "潘德拉貢，古銅色鱗片、紫色眼睛的龍裔，穿墨綠色外衣"
     },
     {
       "name": "安奇·威爾",
       "meta": "人類／城市守衛",
-      "detail": "爬上沉船的瞭望台，找到金飾和寶石。"
+      "detail": "爬上沉船的瞭望台，找到金飾和寶石。",
+      "image": "images/anqi.webp",
+      "alt": "安奇·威爾，黑色亂髮、披深色斗篷的人類，抱著長刀蹲在雨中"
     },
     {
       "name": "伊萊亞斯",
       "meta": "人類／智者",
-      "detail": "在沉船下層一度倒下，靠治療藥水救了回來。"
+      "detail": "在沉船下層一度倒下，靠治療藥水救了回來。",
+      "image": "images/elias.webp",
+      "alt": "伊萊亞斯，深色短捲髮、穿深色立領外衣的人類"
     }
   ],
   "people": [
