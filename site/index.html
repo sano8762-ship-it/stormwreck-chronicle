@@ -22,7 +22,7 @@
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 
 <header class="topbar">
-  <p class="brand">團錄</p>
+  <p class="brand"><a href="#" data-cover>團錄</a></p>
   <p class="owner">維恩・卡爾德的筆記</p>
   <div class="actions">
     <span class="state" id="state"></span>
@@ -32,7 +32,7 @@
 </header>
 
 <main>
-  <section class="hero" aria-labelledby="title">
+  <section class="hero" id="front" aria-labelledby="title">
     <div class="hero-circle" id="hero-circle" aria-hidden="true"></div>
     <div class="hero-in">
       <div class="cover" id="cover">
@@ -49,34 +49,39 @@
           <p class="deck">維恩・卡爾德一行人在島上的經過。</p>
           <p class="meta" id="meta"></p>
         </div>
-        <img class="map" src="images/sketch/map.svg" width="640" height="500" alt="手繪的島嶼草圖，畫著碼頭、神龕，還有北邊的沉船羅盤玫瑰號">
+        <img class="map" src="images/sketch/map.svg" width="640" height="506" alt="手繪的風暴殘骸島：北邊的海灣是上岸點，西北一串小島的盡頭是沉船羅盤玫瑰號，東邊有溫泉，西南岸是蕈菇人藏匿點">
       </div>
       <img class="feather" src="images/feather.webp" width="420" height="1100" alt="">
     </div>
   </section>
 
-  <nav class="mobile-nav" aria-label="章節導覽">
-    <label for="chapter-select">章節</label>
-    <select id="chapter-select"></select>
-  </nav>
-
-  <div class="layout">
-    <aside class="toc" aria-label="目錄">
-      <p class="toc-head">目錄</p>
-      <div class="toc-list" id="toc"></div>
-      <p class="toc-foot">還沒寫完</p>
-      <a class="toc-sealed" id="toc-sealed" href="#sealed" hidden></a>
-    </aside>
-    <article id="story" aria-label="《風暴殘骸島》團錄正文"><p class="loading" id="loading">正在翻開筆記</p></article>
-    <section class="sealed" id="sealed" aria-labelledby="sealed-title" hidden>
-      <div class="flap paper" id="flap">
-        <div class="seal" id="seal" aria-hidden="true"><i></i><i></i></div>
-        <h2 id="sealed-title"></h2>
-        <button type="button" id="open-sealed" aria-expanded="false" aria-controls="sealed-body">打開</button>
-      </div>
-      <div id="sealed-body" tabindex="-1" hidden></div>
-    </section>
+  <div class="reader" id="reader" hidden>
+    <nav class="mobile-nav" aria-label="章節導覽">
+      <button type="button" data-turn="-1" aria-label="上一頁">‹</button>
+      <select id="chapter-select" aria-label="翻到哪一頁"></select>
+      <button type="button" data-turn="1" aria-label="下一頁">›</button>
+    </nav>
+    <div class="layout">
+      <aside class="toc" aria-label="目錄">
+        <p class="toc-head">目錄</p>
+        <div class="toc-list" id="toc"></div>
+        <p class="toc-foot">還沒寫完</p>
+        <a class="toc-sealed" id="toc-sealed" href="#sealed" hidden></a>
+      </aside>
+      <article class="stage" id="story" aria-label="《風暴殘骸島》團錄正文">
+        <div class="rail back"><button type="button" data-turn="-1" aria-label="上一頁">‹</button></div>
+        <div class="rail on"><button type="button" data-turn="1" aria-label="下一頁">›</button></div>
+        <section class="page flap-page paper" id="sealed" aria-labelledby="sealed-title" hidden>
+          <div class="flap-in" id="flap">
+            <div class="seal" id="seal" aria-hidden="true"><i></i><i></i></div>
+            <h2 id="sealed-title"></h2>
+            <button type="button" id="open-sealed">打開</button>
+          </div>
+        </section>
+      </article>
+    </div>
   </div>
+  <p class="loading" id="loading">正在翻開筆記</p>
 </main>
 
 <footer class="foot">《風暴殘骸島》團錄，持續書寫中</footer>
