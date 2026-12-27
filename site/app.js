@@ -237,7 +237,7 @@ function show(index, { push = true, animate = true } = {}) {
   if (push && !to?.secret) {
     try { history.pushState(null, "", to ? `#${to.id}` : location.pathname + location.search); } catch { /* 不能改網址的地方就不改 */ }
   }
-  document.title = to ? `${to.title}｜風暴殘骸島 團錄` : "風暴殘骸島 團錄";
+  document.title = to ? `${to.secret ? $("sealed-title").textContent : to.title}｜風暴殘骸島 團錄` : "風暴殘骸島 團錄";
   $("front").hidden = Boolean(to);
   $("reader").hidden = !to;
   let turned = Promise.resolve();
