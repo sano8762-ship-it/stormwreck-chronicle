@@ -202,7 +202,7 @@ function drawStory(sessions, { frontispiece, sketches = {}, plates = {} }) {
         el("div", { class: "prose" },
           src && drawBlock({ type: "image", src, caption: caption || chapter.title, alt }),
           ...prose)),
-      i === chapters.length - 1 && el("div", { class: "next" }, el("p", { text: `第${numeral(chapters.length + 1)}章還沒寫` }), el("p", { text: "他們還在島上。" })),
+      i === chapters.length - 1 && el("div", { class: "next" }, el("p", { text: `第${numeral(chapters.length + 1)}章還沒寫` }), el("p", { text: "我們還在島上。" })),
       stains[i % 4] && el("img", { class: `stain ${stains[i % 4]}`, src: `images/${stains[i % 4]}.webp`, alt: "", loading: "lazy" }));
     page.hidden = true;
     $("sealed").before(page);
