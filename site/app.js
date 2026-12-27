@@ -92,6 +92,15 @@ for (const dialog of document.querySelectorAll("dialog")) {
   });
 }
 
+// 圖片偶爾會沒載到，隔一下再試，最多兩次。
+document.addEventListener("error", event => {
+  const img = event.target;
+  const tries = Number(img.dataset?.tries || 0);
+  if (img.tagName !== "IMG" || tries >= 2) return;
+  img.dataset.tries = tries + 1;
+  setTimeout(() => { img.src = `${img.getAttribute("src").split("?")[0]}?again=${tries + 1}`; }, 800 * (tries + 1));
+}, true);
+
 // ── 畫面 ──
 function drawCharacters({ party, people }) {
   const face = (person, index, tag) => person.image
