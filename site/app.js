@@ -369,8 +369,13 @@ function setUpBgm({ bgm, bgmLoopStart = 0, bgmLoopEnd = 0 }) {
       source.start();
       player = { context, gain };
       context.onstatechange = () => show(context.state === "running");
+      toggle.title = "";
       show(true);
-    } catch { context.close(); }
+    } catch {
+      context.close();
+      toggle.setAttribute("aria-label", "音樂沒有載到，再按一次試試");
+      toggle.title = "音樂沒有載到，再按一次試試";
+    }
     toggle.disabled = false;
   });
 }

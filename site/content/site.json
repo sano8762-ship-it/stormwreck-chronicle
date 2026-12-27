@@ -1,9 +1,9 @@
 {
   "cover": "",
   "coverAlt": "《風暴殘骸島》團錄封面",
-  "bgm": "",
-  "bgmLoopStart": 0,
-  "bgmLoopEnd": 0,
+  "bgm": "audio/last-candle.mp3",
+  "bgmLoopStart": 7.0,
+  "bgmLoopEnd": 128.69,
   "status": "還在島上",
   "frontispiece": ["images/frontispiece.webp", "維恩・卡爾德的筆記", "燭光下的木桌上放著一本紅皮筆記，封面有金色的魔法陣，右下角被燒焦了"],
   "plates": {

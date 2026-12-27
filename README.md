@@ -42,7 +42,7 @@
 
 - 最後一頁是蠟封，要先看提醒才能打開：`site/content/secrets.md`。`# 區域名稱` 下面一段是提醒，每個 `## 標題` 是一篇。提醒只擋得住一般讀者，會看原始碼的人讀得到。每次翻走或重新整理都會再封起來。刪掉這個檔案，蠟封頁就不會出現。
 - 人物：`site/content/characters.json`。`party` 是隊伍成員，`people` 是故事人物。有肖像就加 `"image": "images/檔名.webp"`，沒有的會顯示魔法陣。
-- 封面和音樂：`site/content/site.json`。`cover` 填圖檔路徑就會換掉現在的筆記本封面（直式 9:13），按了一樣會翻開；`bgm` 填 mp3 路徑，右下角才會出現播放器。`bgmLoopStart`、`bgmLoopEnd` 是循環的起訖秒數。
+- 封面和音樂：`site/content/site.json`。`cover` 填圖檔路徑就會換掉現在的筆記本封面（直式 9:13），按了一樣會翻開；`bgm` 填 mp3 路徑，右下角才會出現播放器（現在是《還剩一根蠟燭》，`site/audio/last-candle.mp3`）。`bgmLoopStart`、`bgmLoopEnd` 是循環的起訖秒數。
 - 內文第一次提到的人名會畫墨線，按了打開那個人的資料。不想畫的人在 `characters.json` 加 `"mark": false`。
 - 翻頁：頁面兩旁的箭頭（手機在上方）、鍵盤左右鍵、手機左右滑。動畫在 `site/book.js`，讀者的裝置設定減少動態效果時會直接換頁。
 - 檢查：`node tools/check.mjs site`（在專案資料夾，需要 jsdom）。
