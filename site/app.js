@@ -406,6 +406,7 @@ async function setUpSealed() {
 }
 
 $("hero-circle").append(circle(8));
+if (location.hash.length > 1) $("front").hidden = true; // 網址指到某一頁時，不先閃出封面
 
 try {
   const [text, site, characters] = await Promise.all([read("content/chronicle.md", "text"), read("content/site.json", "json"), read("content/characters.json", "json")]);
