@@ -35,7 +35,8 @@
       "name": "伊萊亞斯",
       "meta": "人類／智者",
       "detail": "在沉船下層一度倒下，靠治療藥水救了回來。",
-      "image": "images/elias.webp",
+      "image": "images/elias-card.webp",
+      "full": "images/elias-full.webp",
       "alt": "伊萊亞斯，深色短捲髮、穿深色立領外衣的人類"
     }
   ],
