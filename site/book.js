@@ -62,12 +62,12 @@ export function createBook(stage, still) {
     const middle = seen / 2;
     const box = part("turning");
     box.style.top = `${-ABOVE}px`;
-    shades.style.top = `${ABOVE - MARGIN}px`;
     box.style.height = `${Math.min(height, seen + 120) + MARGIN + ABOVE}px`;
     const [shades, under, edge, flap, back] = ["shades", "fold-shadow", "edge-shadow", "flap", "flap-back"].map(part);
     flap.append(back);
     shades.append(under, edge);
     box.append(shades, flap);
+    shades.style.top = `${ABOVE - MARGIN}px`;
     stage.append(box);
     lifted.classList.add("lifted");
 
