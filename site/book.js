@@ -7,6 +7,14 @@ const ABOVE = 260;    // 翻起來的紙角可以高出頁面多少
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 const polygon = (points, dx, dy) => points.length < 3 ? "polygon(0 0, 0 0, 0 0)" : `polygon(${points.map(([x, y]) => `${(x + dx).toFixed(1)}px ${(y + dy).toFixed(1)}px`).join(", ")})`;
 
+// 翻起來的紙只留在書上的部分（x >= 0）。
+const onBook = points => points.flatMap((a, i) => {
+  const b = points[(i + 1) % points.length];
+  const out = a[0] >= 0 ? [a] : [];
+  if (a[0] * b[0] < 0) out.push([0, a[1] + (b[1] - a[1]) * a[0] / (a[0] - b[0])]);
+  return out;
+});
+
 // 折線：t 從 0（還沒翻）到 1（翻完）。
 export function foldAt(t, width, middle, reach) {
   const angle = LIFT * (1 - t);
@@ -78,7 +86,7 @@ export function createBook(stage, still) {
       const strength = Math.min(1, t * 6, (1 - t) * 6);
       const place = (node, [px, py], angle, down = MARGIN) => { node.style.transform = `translate(${(px + MARGIN).toFixed(1)}px, ${(py + down).toFixed(1)}px) rotate(${angle.toFixed(4)}rad)`; };
       lifted.style.clipPath = polygon(fold.left(whole), 0, -shift);
-      flap.style.clipPath = polygon(fold.right(sheet).map(fold.mirror), MARGIN, ABOVE);
+      flap.style.clipPath = polygon(onBook(fold.right(sheet).map(fold.mirror)), MARGIN, ABOVE);
       place(back, [fold.x, middle], fold.angle, ABOVE);
       place(under, [fold.x, middle], fold.angle);
       place(edge, fold.mirror([width, middle]), 2 * fold.angle + Math.PI);
