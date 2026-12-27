@@ -3,6 +3,7 @@
     {
       "name": "維恩・卡爾德",
       "meta": "提夫林／黑魔導士",
+      "mark": false,
       "detail": "用火和寒冰戰鬥。睡在書庫，沒有信仰。",
       "image": "images/veyne-card.webp",
       "full": "images/veyne.webp",
@@ -11,7 +12,9 @@
     {
       "name": "火星",
       "meta": "維恩的魔寵",
-      "detail": "暗紅色的渡鴉。維恩借牠的眼睛查看周圍。"
+      "detail": "暗紅色的渡鴉。維恩借牠的眼睛查看周圍。",
+      "image": "images/sketch/raven.svg",
+      "alt": "火星，暗紅色渡鴉的手繪草圖"
     },
     {
       "name": "潘德拉貢",

@@ -71,24 +71,7 @@ function circle(seed, center = "") {
   return svg;
 }
 
-function singe() {
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("class", "singe");
-  svg.setAttribute("viewBox", "0 0 100 100");
-  svg.setAttribute("preserveAspectRatio", "none");
-  svg.setAttribute("aria-hidden", "true");
-  for (const [cls, d] of [
-    ["hot", "M100 8 90 15 86 28 74 33 69 47 56 52 50 65 36 69 29 82 14 87 6 100H100Z"],
-    ["char", "M100 24 92 28 88 40 77 44 73 56 60 61 55 73 42 76 37 87 23 91 17 100H100Z"],
-    ["gone", "M100 33 94 37 90 48 80 52 76 63 64 67 59 79 47 82 42 92 30 95 26 100H100Z"],
-  ]) {
-    const path = document.createElementNS(NS, "path");
-    path.setAttribute("class", cls);
-    path.setAttribute("d", d);
-    svg.append(path);
-  }
-  return svg;
-}
+const still = () => !globalThis.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ── 對話框 ──
 function zoom(src, alt, caption = "") {
@@ -113,12 +96,17 @@ function drawCharacters({ party, people }) {
   const face = (person, index, tag) => person.image
     ? el("button", { type: "button", class: tag, "aria-label": `放大${person.name}`, onclick: () => zoom(person.full || person.image, person.alt || person.name, person.name) }, el("img", { src: person.image, alt: person.alt || person.name, loading: "lazy" }))
     : el("div", { class: `${tag} ${index % 2 ? "ice" : "fire"}` }, circle(index + 3, person.name[0]));
-  $("party-list").append(...party.map((person, i) => el("article", {},
+  const list = (people, dialog, draw) => people.map((person, i) => {
+    const card = draw(person, i);
+    if (person.mark !== false) cast.push({ name: person.name, short: person.name.split(/[・·]/)[0], card, dialog });
+    return card;
+  });
+  $("party-list").append(...list(party, "party", (person, i) => el("article", {},
     face(person, i, "face"),
     el("p", { class: "meta-line", text: person.meta }),
     el("h3", { text: person.name }),
     el("p", { text: person.detail }))));
-  $("people-list").append(...people.map((person, i) => el("article", {},
+  $("people-list").append(...list(people, "people", (person, i) => el("article", {},
     face(person, i + 20, "mark"),
     el("div", {},
       el("p", { class: "meta-line", text: person.role }),
@@ -128,7 +116,35 @@ function drawCharacters({ party, people }) {
       el("span", { class: "tag", text: person.tag })))));
 }
 
-function drawBlock(block) {
+// 章裡第一次提到的人名畫上墨線，按了打開那個人的資料。characters.json 裡 "mark": false 的不畫。
+let cast = [];
+function withNames(text, seen) {
+  const parts = [];
+  let rest = text;
+  while (rest) {
+    let hit = null;
+    for (const person of cast) {
+      if (seen.has(person)) continue;
+      const at = rest.indexOf(person.short);
+      if (at >= 0 && (!hit || at < hit.at)) hit = { at, person };
+    }
+    if (!hit) break;
+    const { at, person } = hit;
+    seen.add(person);
+    parts.push(rest.slice(0, at), el("button", { type: "button", class: "name", title: `看${person.name}的資料`, text: person.short, onclick: () => showPerson(person) }));
+    rest = rest.slice(at + person.short.length);
+  }
+  return [...parts, rest];
+}
+function showPerson({ card, dialog }) {
+  $(dialog).showModal();
+  card.scrollIntoView({ block: "center", behavior: "instant" });
+  card.classList.remove("found");
+  void card.offsetWidth;
+  card.classList.add("found");
+}
+
+function drawBlock(block, seen) {
   if (block.type === "quote") return el("blockquote", { text: block.text });
   if (block.type === "image") {
     return el("figure", { class: "plate" },
@@ -136,25 +152,31 @@ function drawBlock(block) {
         el("img", { src: block.src, alt: block.caption, loading: "lazy", decoding: "async" })),
       el("figcaption", { text: block.caption }));
   }
-  return el("p", { text: block.text });
+  return el("p", {}, ...(seen instanceof Set ? withNames(block.text, seen) : [block.text]));
 }
 
-function drawStory(sessions) {
+function drawSketch([name, caption] = []) {
+  if (!name) return null;
+  return el("figure", { class: "sketch" }, el("img", { src: `images/sketch/${name}.svg`, alt: "", width: 300, height: 200, loading: "lazy", decoding: "async" }), caption && el("figcaption", { text: caption }));
+}
+
+function drawStory(sessions, sketches = {}) {
   const chapters = sessions.flatMap(session => session.chapters);
   const order = new Map(chapters.map((chapter, i) => [chapter, i]));
-  $("story").replaceChildren(...sessions.map((session, s) => el("section", { class: "sheet", "aria-labelledby": `session-${s + 1}` },
+  $("story").replaceChildren(...sessions.map((session, s) => el("section", { class: "sheet paper", "aria-labelledby": `session-${s + 1}` },
     el("header", { class: "sheet-head" }, el("h2", { id: `session-${s + 1}`, text: session.name }), session.date && el("time", { text: session.date })),
     ...session.notes.map(note => el("p", { class: "sheet-note", text: note })),
     ...session.chapters.map(chapter => {
       const i = order.get(chapter);
+      const seen = new Set();
       return el("section", { class: `chapter ${i % 2 ? "ice" : "fire"}`, id: chapter.id, "aria-labelledby": `${chapter.id}-t` },
         el("header", { class: "chapter-head" },
           el("div", { class: "sigil" }, circle(i, chapter.numeral)),
           el("div", {}, el("p", { text: `第${chapter.numeral}章` }), el("h3", { id: `${chapter.id}-t`, text: chapter.title }))),
-        el("div", { class: "prose" }, ...chapter.blocks.map(drawBlock)));
+        el("div", { class: "prose" }, drawSketch(sketches[chapter.title]), ...chapter.blocks.map(block => drawBlock(block, seen))));
     }),
     s === sessions.length - 1 && el("footer", { class: "next" }, el("p", { text: `第${numeral(chapters.length + 1)}章還沒寫` }), el("p", { text: "他們還在島上。" })),
-    singe())));
+    el("img", { class: "stain", src: `images/${s % 2 ? "blot" : "ring"}.webp`, alt: "", loading: "lazy" }))));
 
   $("toc").append(...sessions.flatMap(session => [
     el("p", { text: session.name }),
@@ -246,32 +268,46 @@ async function setUpSealed() {
   const button = $("open-sealed");
   for (const id of ["sealed-title", "warn-title", "toc-sealed"]) $(id).textContent = title;
   $("warn-text").textContent = warning;
-  $("seal").append(circle(5));
   $("sealed").hidden = $("toc-sealed").hidden = false;
   const close = () => {
     body.replaceChildren();
+    $("flap").classList.remove("broken");
     body.hidden = true;
     button.textContent = "打開";
     button.setAttribute("aria-expanded", "false");
   };
   button.addEventListener("click", () => { if (body.hidden) $("warn").showModal(); else close(); });
+  // 蠟封先裂開，再把內容放進來。
   $("warn-open").addEventListener("click", () => {
     $("warn").close();
-    body.replaceChildren(...entries.map(entry => el("article", { class: "sheet secret" },
+    $("flap").classList.add("broken");
+    if (still()) return open();
+    button.disabled = true;
+    setTimeout(() => { button.disabled = false; open(); }, 800);
+  });
+  const open = () => {
+    body.replaceChildren(...entries.map(entry => el("article", { class: "sheet paper secret" },
       el("header", { class: "sheet-head" }, el("h3", { text: entry.name }), entry.date && el("time", { text: entry.date })),
       ...entry.notes.map(note => el("p", { class: "sheet-note", text: note })),
-      ...entry.chapters.flatMap(part => [el("h4", { text: part.title }), el("div", { class: "prose" }, ...part.blocks.map(drawBlock))]),
-      singe())));
+      ...entry.chapters.flatMap(part => [el("h4", { text: part.title }), el("div", { class: "prose" }, ...part.blocks.map(block => drawBlock(block)))]))));
     body.hidden = false;
     button.textContent = "收起來";
     button.setAttribute("aria-expanded", "true");
     body.focus({ preventScroll: true });
     body.scrollIntoView();
-  });
+  };
 }
 
 $("hero-circle").append(circle(8));
-$("book-circle").append(circle(3));
+
+// 封面翻開，再走到第一章。
+$("open-book").addEventListener("click", () => {
+  const go = () => document.querySelector(".chapter")?.closest(".sheet").scrollIntoView();
+  if (still()) return go();
+  $("cover").classList.add("open");
+  setTimeout(go, 750);
+  setTimeout(() => $("cover").classList.remove("open"), 2200);
+});
 
 try {
   const [text, site, characters] = await Promise.all([read("content/chronicle.md", "text"), read("content/site.json", "json"), read("content/characters.json", "json")]);
@@ -279,7 +315,7 @@ try {
   $("state").textContent = site.status || "";
   if (site.cover) $("cover").replaceChildren(el("button", { type: "button", "aria-label": "放大封面", onclick: () => zoom(site.cover, site.coverAlt) }, el("img", { src: site.cover, alt: site.coverAlt })));
   drawCharacters(characters);
-  drawStory(sessions);
+  drawStory(sessions, site.sketches);
   followReading();
   setUpBgm(site);
   await setUpSealed();

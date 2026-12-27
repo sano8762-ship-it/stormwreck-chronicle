@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <title>風暴殘骸島 團錄</title>
-<meta name="claude:search" content="風暴殘骸島的團錄網站，外觀是一本法師的研究筆記。照團務分章閱讀，有目錄、閱讀進度、隊伍成員和故事人物面板，每章有一個手繪風格的魔法陣。也可以叫做冒險日誌、TRPG 團錄、跑團紀錄。">
+<meta name="claude:search" content="風暴殘骸島的團錄網站，外觀是一本燒過的法師筆記，放在木桌上。照團務分章閱讀，有目錄、閱讀進度、隊伍成員和故事人物面板，每章有魔法陣和手繪小圖。也可以叫做冒險日誌、TRPG 團錄、跑團紀錄。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="維恩・卡爾德一行人在風暴殘骸島的經過。">
-<meta name="theme-color" content="#14161d">
+<meta name="theme-color" content="#1c130d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Serif+TC:wght@500&display=swap">
+<link rel="stylesheet" href="brush.css">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="images/seal.webp" type="image/webp">
 </head>
 <body>
 <svg class="defs" aria-hidden="true" focusable="false">
@@ -34,19 +36,22 @@
     <div class="hero-circle" id="hero-circle" aria-hidden="true"></div>
     <div class="hero-in">
       <div class="cover" id="cover">
-        <div class="book" aria-hidden="true">
-          <div class="book-circle" id="book-circle"></div>
-          <div class="label"><b>風暴殘骸島</b><span>維恩・卡爾德</span></div>
-          <i class="strap"></i>
-          <svg class="singe" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="char" d="M100 22 88 27 83 38 72 42 69 54 56 58 52 70 38 73 34 85 20 88 14 100H100Z"/><path class="gone" d="M100 36 92 39 88 49 78 53 75 63 64 67 60 78 48 81 44 91 32 94 28 100H100Z"/></svg>
+        <button type="button" id="open-book" aria-label="翻開筆記">
+          <span class="leaf"></span>
+          <img class="lid" src="images/cover.webp" width="900" height="1300" alt="">
+        </button>
+        <p class="hint" aria-hidden="true">翻開</p>
+      </div>
+      <div class="parch paper">
+        <div class="hero-copy">
+          <p class="kicker">寫在一本燒過的筆記裡</p>
+          <h1 id="title">風暴<br>殘骸島</h1>
+          <p class="deck">維恩・卡爾德一行人在島上的經過。</p>
+          <p class="meta" id="meta"></p>
         </div>
+        <img class="map" src="images/sketch/map.svg" width="640" height="500" alt="手繪的島嶼草圖，畫著碼頭、神龕，還有北邊的沉船羅盤玫瑰號">
       </div>
-      <div class="hero-copy">
-        <p class="kicker">寫在一本燒過的筆記裡</p>
-        <h1 id="title">風暴<br>殘骸島</h1>
-        <p class="deck">維恩・卡爾德一行人在島上的經過。</p>
-        <p class="meta" id="meta"></p>
-      </div>
+      <img class="feather" src="images/feather.webp" width="420" height="1100" alt="">
     </div>
   </section>
 
@@ -64,8 +69,8 @@
     </aside>
     <article id="story" aria-label="《風暴殘骸島》團錄正文"><p class="loading" id="loading">正在翻開筆記</p></article>
     <section class="sealed" id="sealed" aria-labelledby="sealed-title" hidden>
-      <div class="flap" id="flap">
-        <div class="seal" id="seal"></div>
+      <div class="flap paper" id="flap">
+        <div class="seal" id="seal" aria-hidden="true"><i></i><i></i></div>
         <h2 id="sealed-title"></h2>
         <button type="button" id="open-sealed" aria-expanded="false" aria-controls="sealed-body">打開</button>
       </div>
