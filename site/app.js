@@ -118,14 +118,14 @@ function drawCharacters({ party, people }) {
 
 // 章裡第一次提到的人名畫上墨線，按了打開那個人的資料。characters.json 裡 "mark": false 的不畫。
 let cast = [];
-function withNames(text, seen) {
+function withNames(text, seen, first) {
   const parts = [];
   let rest = text;
   while (rest) {
     let hit = null;
     for (const person of cast) {
       if (seen.has(person)) continue;
-      const at = rest.indexOf(person.short);
+      const at = rest.indexOf(person.short, first && rest === text ? 1 : 0); // 開頭的大字不拆
       if (at >= 0 && (!hit || at < hit.at)) hit = { at, person };
     }
     if (!hit) break;
@@ -144,7 +144,7 @@ function showPerson({ card, dialog }) {
   card.classList.add("found");
 }
 
-function drawBlock(block, seen) {
+function drawBlock(block, seen, first) {
   if (block.type === "quote") return el("blockquote", { text: block.text });
   if (block.type === "image") {
     return el("figure", { class: "plate" },
@@ -152,7 +152,7 @@ function drawBlock(block, seen) {
         el("img", { src: block.src, alt: block.caption, loading: "lazy", decoding: "async" })),
       el("figcaption", { text: block.caption }));
   }
-  return el("p", {}, ...(seen instanceof Set ? withNames(block.text, seen) : [block.text]));
+  return el("p", {}, ...(seen instanceof Set ? withNames(block.text, seen, first) : [block.text]));
 }
 
 function drawSketch([name, caption] = []) {
@@ -173,7 +173,7 @@ function drawStory(sessions, sketches = {}) {
         el("header", { class: "chapter-head" },
           el("div", { class: "sigil" }, circle(i, chapter.numeral)),
           el("div", {}, el("p", { text: `第${chapter.numeral}章` }), el("h3", { id: `${chapter.id}-t`, text: chapter.title }))),
-        el("div", { class: "prose" }, drawSketch(sketches[chapter.title]), ...chapter.blocks.map(block => drawBlock(block, seen))));
+        el("div", { class: "prose" }, drawSketch(sketches[chapter.title]), ...chapter.blocks.map((block, k) => drawBlock(block, seen, k === 0))));
     }),
     s === sessions.length - 1 && el("footer", { class: "next" }, el("p", { text: `第${numeral(chapters.length + 1)}章還沒寫` }), el("p", { text: "他們還在島上。" })),
     el("img", { class: "stain", src: `images/${s % 2 ? "blot" : "ring"}.webp`, alt: "", loading: "lazy" }))));
