@@ -19,6 +19,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: 檔名加版本，更新後讀者馬上看到新的樣子
+        run: sed -i -E "s/(style\.css|brush\.css|app\.js)\"/\1?v=${GITHUB_SHA::8}\"/g" site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

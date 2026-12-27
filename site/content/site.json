@@ -5,6 +5,7 @@
   "bgmLoopStart": 0,
   "bgmLoopEnd": 0,
   "status": "還在島上",
+  "plates": {},
   "sketches": {
     "上島": ["boat", "一大一小，兩種腳印"],
     "碼頭的真菌和殭屍": ["fungi", "碼頭上的真菌"],

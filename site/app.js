@@ -2,7 +2,7 @@ import { numeral, parseChronicle } from "./parse.js";
 
 const $ = id => document.getElementById(id);
 const read = async (path, kind) => {
-  const response = await fetch(path);
+  const response = await fetch(path, { cache: "no-cache" });
   if (!response.ok) throw new Error(`${path} ${response.status}`);
   return response[kind]();
 };
@@ -160,7 +160,7 @@ function drawSketch([name, caption] = []) {
   return el("figure", { class: "sketch" }, el("img", { src: `images/sketch/${name}.svg`, alt: "", width: 300, height: 200, loading: "lazy", decoding: "async" }), caption && el("figcaption", { text: caption }));
 }
 
-function drawStory(sessions, sketches = {}) {
+function drawStory(sessions, { sketches = {}, plates = {} }) {
   const chapters = sessions.flatMap(session => session.chapters);
   const order = new Map(chapters.map((chapter, i) => [chapter, i]));
   $("story").replaceChildren(...sessions.map((session, s) => el("section", { class: "sheet paper", "aria-labelledby": `session-${s + 1}` },
@@ -169,11 +169,14 @@ function drawStory(sessions, sketches = {}) {
     ...session.chapters.map(chapter => {
       const i = order.get(chapter);
       const seen = new Set();
+      const [src, caption] = plates[chapter.title] || [];
+      const body = chapter.blocks.map((block, k) => drawBlock(block, seen, k === 0));
+      if (src) body.splice(1, 0, drawBlock({ type: "image", src, caption: caption || chapter.title }));
       return el("section", { class: `chapter ${i % 2 ? "ice" : "fire"}`, id: chapter.id, "aria-labelledby": `${chapter.id}-t` },
         el("header", { class: "chapter-head" },
           el("div", { class: "sigil" }, circle(i, chapter.numeral)),
           el("div", {}, el("p", { text: `第${chapter.numeral}章` }), el("h3", { id: `${chapter.id}-t`, text: chapter.title }))),
-        el("div", { class: "prose" }, drawSketch(sketches[chapter.title]), ...chapter.blocks.map((block, k) => drawBlock(block, seen, k === 0))));
+        el("div", { class: "prose" }, drawSketch(sketches[chapter.title]), ...body));
     }),
     s === sessions.length - 1 && el("footer", { class: "next" }, el("p", { text: `第${numeral(chapters.length + 1)}章還沒寫` }), el("p", { text: "他們還在島上。" })),
     el("img", { class: "stain", src: `images/${s % 2 ? "blot" : "ring"}.webp`, alt: "", loading: "lazy" }))));
@@ -315,7 +318,7 @@ try {
   $("state").textContent = site.status || "";
   if (site.cover) $("cover").replaceChildren(el("button", { type: "button", "aria-label": "放大封面", onclick: () => zoom(site.cover, site.coverAlt) }, el("img", { src: site.cover, alt: site.coverAlt })));
   drawCharacters(characters);
-  drawStory(sessions, site.sketches);
+  drawStory(sessions, site);
   followReading();
   setUpBgm(site);
   await setUpSealed();

@@ -102,7 +102,7 @@ h1 { font: clamp(58px, 6.4vw, 84px)/1.14 var(--brush); margin-left: -.05em; }
 .sheet + .sheet { margin-top: 84px; }
 .stain { position: absolute; z-index: -1; pointer-events: none; height: auto; }
 .sheet > .stain { top: 26px; right: 20px; width: 210px; opacity: .6; }
-.sheet:nth-of-type(even) > .stain { top: auto; right: auto; bottom: 90px; left: 26px; width: 200px; opacity: .8; }
+.sheet:nth-of-type(even) > .stain { top: auto; right: auto; bottom: 60px; left: 40%; width: 190px; rotate: 118deg; opacity: .75; }
 /* 一場團務的標籤：用紙膠帶貼上去 */
 .sheet-head { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; width: fit-content; max-width: 100%; padding: 14px 30px 14px 24px; background: #f6eed6; box-shadow: 2px 4px 7px #3b230f55; rotate: -1deg; }
 .sheet-head::before { content: ""; position: absolute; top: -13px; left: -22px; width: 82px; height: 25px; rotate: -24deg; background: #b9925599; box-shadow: 0 1px 2px #0002; }
@@ -264,7 +264,7 @@ dialog::backdrop { background: #0a0604cc; }
   .parch { padding: 34px 20px 56px 26px; }
   .sheet { padding: 36px 20px 124px 24px; }
   .sheet > .stain { width: 130px; top: 12px; right: 6px; }
-  .sheet:nth-of-type(even) > .stain { width: 120px; bottom: 50px; left: 10px; }
+  .sheet:nth-of-type(even) > .stain { width: 110px; bottom: 34px; left: 46%; }
   .sheet-head { padding: 10px 22px 10px 18px; }
   .sheet-head h2 { font-size: 27px; }
   .chapter { padding-top: 48px; }

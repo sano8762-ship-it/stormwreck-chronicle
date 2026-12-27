@@ -1,6 +1,6 @@
 # 《風暴殘骸島》團錄
 
-維恩・卡爾德一行人的團錄網站，外觀是一本法師筆記。純靜態網站，不用建置，`site/` 整個資料夾放上去就能看。
+維恩・卡爾德一行人的團錄網站，外觀是一本燒過的法師筆記，放在木桌上。純靜態網站，不用建置，`site/` 整個資料夾放上去就能看。
 
 ## 加一章
 
@@ -22,17 +22,26 @@
 
 ## 加圖
 
-圖放進 `site/images/`（建議橫式 3:2、webp），在那一章想放的位置寫一行：
+插圖放進 `site/images/`（建議橫式 3:2、webp），在 `site/content/site.json` 的 `plates` 寫章名、檔案和圖說，圖會貼在那一章第一段後面：
 
 ```
-![圖說](images/ch01.webp)
+"plates": {
+  "上島": ["images/ch01.webp", "船上留著一大一小兩種腳印"]
+}
 ```
+
+要放在章裡別的位置，就在內文寫一行 `![圖說](images/ch01.webp)`。
+
+## 頁邊的手繪小圖
+
+`site.json` 的 `sketches` 用章名對應 `site/images/sketch/` 裡的小圖和一行字。新章節沒有填也沒關係，會只有魔法陣。
 
 ## 其他
 
 - 頁面最下面要先看提醒才能打開的區域：`site/content/secrets.md`。`# 區域名稱` 下面一段是提醒，每個 `## 標題` 是一篇。提醒只擋得住一般讀者，會看原始碼的人讀得到。刪掉這個檔案，區域就不會出現。
 - 人物：`site/content/characters.json`。`party` 是隊伍成員，`people` 是故事人物。有肖像就加 `"image": "images/檔名.webp"`，沒有的會顯示魔法陣。
 - 封面和音樂：`site/content/site.json`。`cover` 填圖檔路徑就會換掉現在的筆記本封面（直式 2:3）；`bgm` 填 mp3 路徑，右下角才會出現播放器。`bgmLoopStart`、`bgmLoopEnd` 是循環的起訖秒數。
+- 內文第一次提到的人名會畫墨線，按了打開那個人的資料。不想畫的人在 `characters.json` 加 `"mark": false`。
 - 顏色和字體：`site/style.css` 最上面。
 - 本機預覽：`npx serve site` 或任何靜態伺服器。直接雙擊 `index.html` 讀不到內文。
 - 發布：推到 `main`，GitHub Actions 會放上 GitHub Pages（倉庫設定的 Pages 來源要選 GitHub Actions）。
