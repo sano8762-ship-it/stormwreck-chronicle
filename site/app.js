@@ -219,11 +219,7 @@ let now = -1; // -1 是封面
 function addFolios() {
   pages.forEach((page, i) => {
     page.el.querySelector(":scope > .folio")?.remove();
-    const button = (step, label) => el("button", { type: "button", class: step < 0 ? "to-back" : "to-next", "data-turn": step }, el("small", { text: step < 0 ? "上一頁" : "下一頁" }), el("span", { text: label }));
-    page.el.append(el("footer", { class: "folio" },
-      button(-1, pages[i - 1]?.title ?? "封面"),
-      el("span", { class: "number", text: String(i + 1) }),
-      pages[i + 1] ? button(1, pages[i + 1].title) : el("span")));
+    page.el.append(el("footer", { class: "folio", text: String(i + 1) }));
   });
 }
 
