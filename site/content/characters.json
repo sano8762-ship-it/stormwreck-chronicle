@@ -53,35 +53,58 @@
       "role": "坡道頂端的神龕",
       "detail": "在坡道最頂端遇到的人。說很久以前見過一個叫歐朵拉的人，會用和維恩一樣的魔法。",
       "relationship": "維恩：讓他看書庫的書，條件是書不能帶出去。提到歐朵拉以後，維恩認定她在唬弄人。",
-      "tag": "神龕和書庫"
+      "tag": "神龕和書庫",
+      "image": "images/runara-card.webp",
+      "full": "images/runara.webp",
+      "alt": "魯娜拉，銀白色長辮子的年長女性，披著灰褐色披肩，抱著一本舊書"
+    },
+    {
+      "name": "里克斯",
+      "role": "神龕",
+      "detail": "狗頭人，在神龕幫魯娜拉的忙。",
+      "image": "images/rix-card.webp",
+      "full": "images/rix.webp",
+      "alt": "里克斯，炭灰色鱗片、斷了一支角的狗頭人，捧著一盞點亮的油燈"
     },
     {
       "name": "塔拉克",
       "role": "坡道上的房間",
       "detail": "會做治療藥水的人類。房間裡有濃厚的草藥味。",
       "relationship": "維恩：進過他的房間，問了一句讓他變冷淡的話。後來他受瓦諾斯之託，半夜到書庫幫維恩助眠。",
-      "tag": "治療藥水"
+      "tag": "治療藥水",
+      "image": "images/tarak-card.webp",
+      "full": "images/tarak.webp",
+      "alt": "塔拉克，深灰褐色短髮、沒有鬍子的中年人類，穿皮圍裙，拿著一個空的小藥瓶"
     },
     {
       "name": "米拉",
       "role": "坡道上的房間",
       "detail": "狗頭人。小船上的小腳印應該是米拉的。",
       "relationship": "眾人：和塔拉克一起在房間外遇到。",
-      "tag": "小腳印"
+      "tag": "小腳印",
+      "image": "images/myla-card.webp",
+      "full": "images/myla.webp",
+      "alt": "米拉，沙黃色鱗片、大眼睛的狗頭人，圍著灰色編織圍巾，抱著一捆繩子"
     },
     {
       "name": "蒙波",
       "role": "狗頭人",
       "detail": "白天說過要成為遊蕩者之王。",
       "relationship": "維恩：半夜摸進書庫被趕走，隔天早上送來一顆偷來的蛋。維恩看在蛋的份上原諒他了。",
-      "tag": "偷來的蛋"
+      "tag": "偷來的蛋",
+      "image": "images/mumbo-card.webp",
+      "full": "images/mumbo.webp",
+      "alt": "蒙波，紅色鱗片的狗頭人，披著深色破斗篷，咧嘴笑著，抱著一顆帶斑點的蛋"
     },
     {
       "name": "瓦諾斯",
       "role": "廚師",
       "detail": "對沉船羅盤玫瑰號感情很深。",
       "relationship": "維恩：怕他太累，請塔拉克去幫他好好休息。",
-      "tag": "羅盤玫瑰號"
+      "tag": "羅盤玫瑰號",
+      "image": "images/varnoth-card.webp",
+      "full": "images/varnoth.webp",
+      "alt": "瓦諾斯，深膚色的廚師，長髒辮綁在頸後垂到胸前，繫著紅領巾，拿著木湯勺"
     },
     {
       "name": "歐朵拉",

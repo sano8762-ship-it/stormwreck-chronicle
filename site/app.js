@@ -113,8 +113,8 @@ function drawCharacters({ party, people }) {
       el("p", { class: "meta-line", text: person.role }),
       el("h3", { text: person.name }),
       el("p", { text: person.detail }),
-      el("p", { class: "rel", text: person.relationship }),
-      el("span", { class: "tag", text: person.tag })))));
+      person.relationship && el("p", { class: "rel", text: person.relationship }),
+      person.tag && el("span", { class: "tag", text: person.tag })))));
 }
 
 // 章裡第一次提到的人名畫上墨線，按了打開那個人的資料。characters.json 裡 "mark": false 的不畫。
