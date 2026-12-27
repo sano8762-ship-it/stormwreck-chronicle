@@ -92,11 +92,12 @@ h1 { font: clamp(58px, 6.4vw, 84px)/1.14 var(--brush); margin-left: -.05em; }
 .toc-list { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #9c8357 transparent; padding: 4px 4px 4px 0; }
 .toc-list p { margin: 14px 0 4px; color: var(--ember); }
 .toc-list ol { list-style: none; padding: 0; }
-.toc-list a { display: grid; grid-template-columns: 2.4em 1fr; gap: 6px; padding: 6px 4px 8px; font-size: 15px; line-height: 1.4; color: var(--ink-dim); text-decoration: none; }
+.toc-list a { display: grid; grid-template-columns: 3em 1fr; gap: 5px; padding: 6px 4px 8px; font-size: 15px; line-height: 1.4; color: var(--ink-dim); text-decoration: none; }
 .toc-list a:focus-visible { outline-offset: -2px; }
 .toc-list a:hover { color: var(--ember); }
 .toc-list a[aria-current] { color: var(--ink); background: var(--stroke) 0 100% / 100% 8px no-repeat; }
 .toc-list a[aria-current] b { color: var(--ember); }
+.toc-list b { white-space: nowrap; }
 .toc-foot { padding-top: 12px; font-size: 14px; color: var(--ink-dim); }
 .toc-sealed[aria-current] { color: var(--ink); background: var(--stroke) 0 100% / 100% 8px no-repeat; text-decoration: none; }
 .toc-sealed { margin-top: 6px; padding: 6px 0; font-size: 15px; color: var(--ember); }
