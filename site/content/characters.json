@@ -111,7 +111,10 @@
       "role": "藏書館守夜的管理員",
       "detail": "死在藏書館那場火裡。",
       "relationship": "維恩：對他很重要的人。",
-      "tag": "藏書館的火"
+      "tag": "藏書館的火",
+      "image": "images/eudora-card.webp",
+      "full": "images/eudora.webp",
+      "alt": "歐朵拉，灰白頭髮挽在腦後的年長女性，戴細框圓眼鏡，穿深綠舊長袍，胸前掛著小放大鏡，手按在一本攤開的古書上"
     },
     {
       "name": "阿萊莎",
